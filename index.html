@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RotaEstágio — Saiba exatamente o que aprender para conquistar seu estágio</title>
+  <meta name="description" content="Pare de estudar no escuro. Descubra exatamente o que as empresas cobram, monte seu plano de estudos e analise vagas de estágio com clareza." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="RotaEstágio Início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#brandGrad)" />
+            <defs>
+              <linearGradient id="brandGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#D4AF37" />
+                <stop offset="1" stop-color="#06B6D4" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-name">Rota<span>Estágio</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#diagnostico">Diagnóstico</a>
+        <a href="#trilha">Minha Trilha</a>
+        <a href="#raio-x">Raio-X da Vaga</a>
+        <a href="#cronograma">Plano Semanal</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="readiness-pill" title="Seu nível de prontidão atual">
+          <span class="dot-cyan"></span>
+          <span>Prontidão: <strong id="headerReadiness">0%</strong></span>
+        </div>
+        <button class="btn btn-primary btn-sm" id="btnStartQuizHeader">Fazer Diagnóstico</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#diagnostico">Diagnóstico</a>
+      <a href="#trilha">Minha Trilha</a>
+      <a href="#raio-x">Raio-X da Vaga</a>
+      <a href="#cronograma">Plano Semanal</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-glow hero-glow-gold" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-cyan" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge-gold">
+            <span class="badge-icon">✦</span>
+            Fim da paralisia de não saber por onde começar
+          </div>
+          <h1>Pare de estudar aleatoriamente. Aprenda exatamente o que <span class="text-gradient">aprova no estágio</span>.</h1>
+          <p class="hero-subtitle">
+            Milhares de estudantes travam antes mesmo da primeira entrevista porque cada vaga pede 15 coisas diferentes. Descubra o núcleo real de habilidades da sua área, acompanhe seu progresso e saiba quando está pronto para aplicar.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#diagnostico" class="btn btn-primary btn-lg">Descobrir o que estudar agora</a>
+            <a href="#raio-x" class="btn btn-outline-cyan btn-lg">Analisar uma vaga real</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>5 Trilhas</strong>
+              <span>Mapeadas por vagas reais</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <strong>80/20</strong>
+              <span>Foco no que realmente elimina</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <strong>100%</strong>
+              <span>Plano salvo no seu navegador</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Preview Card -->
+        <div class="hero-card-wrap">
+          <div class="hero-preview-card">
+            <div class="preview-header">
+              <div>
+                <span class="preview-label">Painel de Clareza</span>
+                <h2 class="preview-title" id="heroTrackName">Dev Front-end &amp; Web</h2>
+              </div>
+              <span class="status-tag-cyan">Pronto p/ Estágio</span>
+            </div>
+
+            <div class="progress-ring-row">
+              <div class="ring-container">
+                <svg class="progress-ring" width="92" height="92" viewBox="0 0 92 92">
+                  <circle class="ring-bg" cx="46" cy="46" r="38" />
+                  <circle class="ring-fill" id="heroRingFill" cx="46" cy="46" r="38" stroke-dasharray="238.76" stroke-dashoffset="238.76" />
+                </svg>
+                <div class="ring-text" id="heroRingPercent">0%</div>
+              </div>
+              <div class="ring-info">
+                <p class="ring-headline">Seu mapa de evolução</p>
+                <p class="ring-desc" id="heroSummaryText">Marque habilidades abaixo ou faça o diagnóstico em 30 segundos.</p>
+              </div>
+            </div>
+
+            <div class="preview-checklist">
+              <div class="preview-item done">
+                <span class="check-dot">✓</span>
+                <span>Base essencial identificada (sem excesso)</span>
+              </div>
+              <div class="preview-item active">
+                <span class="check-dot cyan">●</span>
+                <span>Mini-projetos que provam prática no currículo</span>
+              </div>
+              <div class="preview-item">
+                <span class="check-dot gold">★</span>
+                <span>Simulador que traduz requisitos de vagas</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pain Points Strip -->
+    <section class="pain-strip">
+      <div class="container">
+        <div class="pain-grid">
+          <article class="pain-card">
+            <div class="pain-icon gold">?</div>
+            <h3>"Cada vaga pede uma lista gigante"</h3>
+            <p>Separamos o que é <strong>obrigatório de verdade</strong> do que as empresas colocam apenas como "desejável".</p>
+          </article>
+          <article class="pain-card">
+            <div class="pain-icon cyan">⚡</div>
+            <h3>"Faço cursos, mas travo na prática"</h3>
+            <p>Cada habilidade vem acompanhada de um <strong>mini-projeto aplicável</strong> para você mostrar em entrevistas.</p>
+          </article>
+          <article class="pain-card">
+            <div class="pain-icon gold">◎</div>
+            <h3>"Não sei se já posso me candidatar"</h3>
+            <p>Acompanhe sua barra de <strong>Prontidão para Vagas</strong> e compare seu perfil direto com descrições reais.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Interactive Diagnostic Quiz -->
+    <section class="section" id="diagnostico">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Passo 1 · Clareza Imediata</span>
+          <h2>Diagnóstico Rápido: O que você deve aprender primeiro?</h2>
+          <p>Responda 4 perguntas objetivas para gerar uma trilha enxuta, adaptada ao seu tempo e objetivo.</p>
+        </div>
+
+        <div class="quiz-shell">
+          <div class="quiz-steps-bar" aria-label="Progresso do diagnóstico">
+            <div class="quiz-step-pill active" data-step="1">1. Área</div>
+            <div class="quiz-step-pill" data-step="2">2. Nível</div>
+            <div class="quiz-step-pill" data-step="3">3. Tempo</div>
+            <div class="quiz-step-pill" data-step="4">4. Prazo</div>
+          </div>
+
+          <form id="diagnosticForm" class="quiz-body">
+            <!-- Step 1 -->
+            <div class="quiz-panel active" data-panel="1">
+              <h3>Qual área de estágio mais combina com o que você busca?</h3>
+              <div class="options-grid">
+                <label class="option-card">
+                  <input type="radio" name="area" value="frontend" checked />
+                  <span class="option-title">Desenvolvimento Web / Software</span>
+                  <span class="option-desc">HTML, CSS, JS, React, Git, lógica e construção de interfaces/APIs.</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="area" value="dados" />
+                  <span class="option-title">Dados, Analytics &amp; BI</span>
+                  <span class="option-desc">Excel avançado, SQL, Power BI, Python básico e indicadores de negócio.</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="area" value="uxui" />
+                  <span class="option-title">UX/UI Design &amp; Produto</span>
+                  <span class="option-desc">Figma, pesquisa com usuários, wireframes, prototipação e design systems.</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="area" value="marketing" />
+                  <span class="option-title">Marketing Digital &amp; Growth</span>
+                  <span class="option-desc">Copywriting, métricas (CTR/CAC), tráfego, SEO, CRM e conteúdo.</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="area" value="gestao" />
+                  <span class="option-title">Administração, Processos &amp; Finanças</span>
+                  <span class="option-desc">Excel/Sheets, KPIs, mapeamento de processos, DRE básico e comunicação.</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="quiz-panel" data-panel="2">
+              <h3>Qual é o seu ponto de partida hoje?</h3>
+              <div class="options-grid cols-3">
+                <label class="option-card">
+                  <input type="radio" name="level" value="zero" checked />
+                  <span class="option-title">Do zero absoluto</span>
+                  <span class="option-desc">Ainda não domino nenhuma ferramenta da área na prática.</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="level" value="basico" />
+                  <span class="option-title">Base teórica / faculdade</span>
+                  <span class="option-desc">Já entendo conceitos iniciais, mas falta prática orientada a vagas.</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="level" value="projetos" />
+                  <span class="option-title">Já fiz pequenos projetos</span>
+                  <span class="option-desc">Quero fechar lacunas e turbinar meu portfólio para passar em processos.</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="quiz-panel" data-panel="3">
+              <h3>Quantas horas por semana você consegue estudar de verdade?</h3>
+              <div class="options-grid cols-3">
+                <label class="option-card">
+                  <input type="radio" name="hours" value="5" />
+                  <span class="option-title">Até 5h / semana</span>
+                  <span class="option-desc">Rotina apertada com faculdade ou trabalho. Foco total no núcleo 80/20.</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="hours" value="10" checked />
+                  <span class="option-title">6h a 12h / semana</span>
+                  <span class="option-desc">Ritmo equilibrado para aprender ferramentas e construir 2 projetos.</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="hours" value="16" />
+                  <span class="option-title">13h+ / semana</span>
+                  <span class="option-desc">Imersão acelerada com portfólio robusto e preparação para entrevistas.</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="quiz-panel" data-panel="4">
+              <h3>Qual sua meta de prazo para começar a aplicar com confiança?</h3>
+              <div class="options-grid cols-3">
+                <label class="option-card">
+                  <input type="radio" name="timeline" value="30" />
+                  <span class="option-title">30 dias (Sprint)</span>
+                  <span class="option-desc">Prioridade máxima apenas no que elimina candidatos na triagem.</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="timeline" value="60" checked />
+                  <span class="option-title">60 dias (Ideal)</span>
+                  <span class="option-desc">Equilíbrio entre base sólida, projetos práticos e currículo ajustado.</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="timeline" value="90" />
+                  <span class="option-title">90 dias (Completo)</span>
+                  <span class="option-desc">Domínio da base + diferenciais competitivos + múltiplos cases.</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="quiz-footer">
+              <button type="button" class="btn btn-ghost" id="quizPrevBtn" disabled>← Anterior</button>
+              <div class="quiz-footer-right">
+                <button type="button" class="btn btn-cyan" id="quizNextBtn">Próximo →</button>
+                <button type="submit" class="btn btn-primary" id="quizSubmitBtn" hidden>Gerar Meu Plano Personalizado ✦</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Quiz Result Banner -->
+          <div class="quiz-result-banner" id="quizResultBanner" hidden>
+            <div class="result-badge">Plano Personalizado Ativado</div>
+            <h3 id="resultHeadline">Sua rota foi calibrada!</h3>
+            <p id="resultSubtext"></p>
+            <div class="result-metrics" id="resultMetrics"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Track & Skill Checklist -->
+    <section class="section section-tinted" id="trilha">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker">Passo 2 · Mapa de Competências</span>
+            <h2>O que realmente cai nas vagas da sua área</h2>
+            <p>Clique em qualquer habilidade para ver <strong>por que pedem</strong>, <strong>tópicos exatos</strong> e <strong>mini-projeto sugerido</strong>.</p>
+          </div>
+          <button class="btn btn-outline-gold btn-sm" id="resetProgressBtn" title="Limpar progresso da trilha atual">Resetar progresso</button>
+        </div>
+
+        <!-- Track Selector Tabs -->
+        <div class="track-tabs" role="tablist" aria-label="Escolha uma trilha de estágio" id="trackTabs"></div>
+
+        <!-- Track Dashboard Summary -->
+        <div class="track-dashboard">
+          <div class="dash-main">
+            <div class="dash-top">
+              <div>
+                <span class="dash-eyebrow" id="trackCategoryLabel">Trilha Selecionada</span>
+                <h3 id="activeTrackTitle">Desenvolvimento Web / Software</h3>
+              </div>
+              <div class="dash-score">
+                <span class="score-value" id="trackProgressPercent">0%</span>
+                <span class="score-label">prontidão</span>
+              </div>
+            </div>
+            <p class="dash-desc" id="activeTrackDesc"></p>
+            <div class="progress-bar-wrap" aria-label="Progresso na trilha">
+              <div class="progress-bar-fill" id="trackProgressBar" style="width: 0%"></div>
+            </div>
+            <div class="dash-stats-row">
+              <span id="trackCompletedCount">0 de 0 habilidades concluídas</span>
+              <span id="trackEssentialStatus" class="essential-badge">Essenciais pendentes</span>
+            </div>
+          </div>
+
+          <div class="dash-side">
+            <h4>Regra de Ouro para Aplicar</h4>
+            <p class="golden-tip" id="trackGoldenTip"></p>
+            <div class="filter-pills" aria-label="Filtrar habilidades">
+              <button class="filter-pill active" data-filter="all">Todas</button>
+              <button class="filter-pill" data-filter="essencial">Só Essenciais</button>
+              <button class="filter-pill" data-filter="diferencial">Diferenciais</button>
+              <button class="filter-pill" data-filter="pendente">A Aprender</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skills Grid + Detail Drawer -->
+        <div class="roadmap-layout">
+          <div class="skills-list-column">
+            <div id="skillsContainer" class="skills-grid"></div>
+
+            <!-- Add Custom Skill Form -->
+            <form class="custom-skill-form" id="customSkillForm">
+              <div class="custom-skill-header">
+                <h4>+ Adicionar habilidade que você viu em uma vaga</h4>
+                <span>Personalize seu mapa</span>
+              </div>
+              <div class="custom-skill-inputs">
+                <input type="text" id="customSkillTitle" placeholder="Ex: TypeScript básico, Google Analytics 4, Kanban..." required maxlength="70" />
+                <select id="customSkillPriority" aria-label="Prioridade">
+                  <option value="essencial">Essencial</option>
+                  <option value="diferencial">Diferencial</option>
+                </select>
+                <button type="submit" class="btn btn-cyan">Adicionar</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Sticky Skill Inspector -->
+          <aside class="skill-inspector" id="skillInspector" aria-live="polite">
+            <div class="inspector-badge" id="inspectorPriority">Essencial</div>
+            <h3 id="inspectorTitle">Selecione uma habilidade</h3>
+            <p class="inspector-why" id="inspectorWhy"></p>
+
+            <div class="inspector-block">
+              <h4>O que estudar exatamente (sem enrolação)</h4>
+              <ul id="inspectorTopics"></ul>
+            </div>
+
+            <div class="inspector-block project-box">
+              <h4>Mini-Projeto para o Portfólio</h4>
+              <p id="inspectorProject"></p>
+            </div>
+
+            <div class="inspector-block">
+              <h4>Seu primeiro passo hoje (30 min)</h4>
+              <p id="inspectorFirstStep"></p>
+            </div>
+
+            <div class="inspector-block">
+              <h4>Tempo médio estimado</h4>
+              <p class="inspector-time" id="inspectorTime"></p>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full" id="inspectorToggleBtn">Marcar como Aprendido ✓</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Job Description Analyzer ("Raio-X da Vaga") -->
+    <section class="section" id="raio-x">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Passo 3 · Fim da Intimidação</span>
+          <h2>Raio-X da Vaga: Descubra o que a vaga realmente exige</h2>
+          <p>Cole o texto de qualquer vaga de estágio. Nós separamos o que é <strong>obrigatório</strong> do que é <strong>bônus</strong> e comparamos com o que você já marcou na trilha.</p>
+        </div>
+
+        <div class="analyzer-grid">
+          <div class="analyzer-input-card">
+            <div class="sample-buttons">
+              <span>Testar com vaga exemplo:</span>
+              <button type="button" class="chip-btn" data-sample="frontend">Vaga Dev Front-end</button>
+              <button type="button" class="chip-btn" data-sample="dados">Vaga Dados / BI</button>
+              <button type="button" class="chip-btn" data-sample="marketing">Vaga Marketing</button>
+            </div>
+            <label for="jobDescriptionInput" class="sr-only">Descrição da vaga de estágio</label>
+            <textarea id="jobDescriptionInput" rows="10" placeholder="Cole aqui os requisitos de uma vaga de estágio do LinkedIn, Gupy, CIEE, etc...&#10;&#10;Exemplo: Buscamos estagiário(a) com noções de HTML, CSS, JavaScript, Git. Desejável React, Figma e inglês intermediário..."></textarea>
+            <div class="analyzer-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="clearJobBtn">Limpar</button>
+              <button type="button" class="btn btn-primary" id="analyzeJobBtn">Fazer Raio-X da Vaga ⚡</button>
+            </div>
+          </div>
+
+          <div class="analyzer-output-card" id="analyzerOutput">
+            <div class="analyzer-empty" id="analyzerEmpty">
+              <div class="empty-icon">◎</div>
+              <h3>Aguardando descrição da vaga</h3>
+              <p>Cole uma vaga ao lado ou clique em um dos exemplos acima para ver:</p>
+              <ul>
+                <li>Seu <strong>% de aderência atual</strong> com a vaga</li>
+                <li>Quais requisitos são <strong>essenciais</strong> vs <strong>desejáveis</strong></li>
+                <li>O que falta estudar (com botão para jogar direto na sua trilha)</li>
+              </ul>
+            </div>
+
+            <div class="analyzer-results" id="analyzerResults" hidden>
+              <div class="match-header">
+                <div>
+                  <span class="match-label">Aderência estimada com seu perfil</span>
+                  <h3 id="matchVerdictTitle">Boa base para aplicar!</h3>
+                </div>
+                <div class="match-badge" id="matchScoreBadge">0%</div>
+              </div>
+              <p class="match-advice" id="matchAdvice"></p>
+
+              <div class="detected-groups">
+                <div class="detected-group">
+                  <h4>✓ Você já domina / marcou</h4>
+                  <div class="tags-wrap" id="matchedSkillsTags"></div>
+                </div>
+                <div class="detected-group">
+                  <h4>! O que aprender antes de aplicar (Prioridade)</h4>
+                  <div class="tags-wrap" id="missingCoreTags"></div>
+                </div>
+                <div class="detected-group">
+                  <h4>★ Diferenciais citados (não te eliminam hoje)</h4>
+                  <div class="tags-wrap" id="bonusSkillsTags"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Weekly Study Planner & Readiness Checklist -->
+    <section class="section section-tinted" id="cronograma">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker">Passo 4 · Execução Semanal</span>
+            <h2>Seu Plano Semanal de Estudos (Método 30 / 50 / 20)</h2>
+            <p>30% teoria direta, 50% prática com projetos reais e 20% preparação de currículo/LinkedIn.</p>
+          </div>
+          <div class="planner-controls">
+            <label for="plannerHoursSelect">Carga horária:</label>
+            <select id="plannerHoursSelect">
+              <option value="5">5h / semana (Leve)</option>
+              <option value="10" selected>10h / semana (Equilibrado)</option>
+              <option value="16">16h / semana (Intensivo)</option>
+            </select>
+            <button type="button" class="btn btn-outline-cyan btn-sm" id="copyPlanBtn">Copiar Plano</button>
+          </div>
+        </div>
+
+        <div class="weekly-grid" id="weeklyPlanGrid"></div>
+
+        <!-- Pre-application Checklist -->
+        <div class="readiness-box">
+          <div class="readiness-box-header">
+            <div>
+              <h3>Checklist Final: Estou pronto para me candidatar?</h3>
+              <p>Você não precisa saber 100% de tudo. Se cumprir 4 de 5 itens abaixo, já deve começar a enviar currículos.</p>
+            </div>
+            <span class="readiness-counter" id="checklistCounter">0/5 concluídos</span>
+          </div>
+          <div class="readiness-items" id="applicationChecklist"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-name">Rota<span>Estágio</span></span>
+        </div>
+        <p class="footer-note">Construído para transformar confusão em plano prático. Seus dados ficam salvos localmente no seu navegador.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#diagnostico">Diagnóstico</a>
+        <a href="#trilha">Trilhas</a>
+        <a href="#raio-x">Raio-X da Vaga</a>
+        <a href="#cronograma">Plano Semanal</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
