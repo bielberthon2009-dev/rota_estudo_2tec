@@ -6,7 +6,7 @@ window.ROTA_DATA = {
       title: 'Desenvolvimento Web & Software',
       category: 'Tecnologia & Programação',
       desc: 'O núcleo real cobrado em 80% das vagas de estágio em desenvolvimento. Esqueça tentar aprender 10 frameworks antes da hora: domine a base + Git + 1 biblioteca moderna.',
-      goldenTip: 'Para estágio, 2 projetos próprios no GitHub explicados com README valem mais do que 10 certificados de cursos copiados.',
+      goldenTip: 'Para estágio, 2 projetos próprios no GitHub explicados com README. valem mais do que 10 certificados de cursos copiados.',
       skills: [
         {
           id: 'fe-html-css',
